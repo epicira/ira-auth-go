@@ -97,7 +97,7 @@ func (ia *IraAuth) HandleCallback(state, code string) (*IraAuthCookies, error) {
 	cookie.SameSite = http.SameSiteLaxMode
 	cookie.Path = "/"
 	cookie.HttpOnly = true
-	cookie.Secure = false
+	cookie.Secure = true
 	cookie.MaxAge = 360000
 
 	idToken, ok := token.Extra("id_token").(string)
@@ -110,7 +110,7 @@ func (ia *IraAuth) HandleCallback(state, code string) (*IraAuthCookies, error) {
 	idCookie.SameSite = http.SameSiteLaxMode
 	idCookie.Path = "/"
 	idCookie.HttpOnly = true
-	idCookie.Secure = false
+	idCookie.Secure = true
 	idCookie.MaxAge = 360000
 
 	return &IraAuthCookies{
