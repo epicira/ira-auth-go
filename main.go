@@ -77,6 +77,13 @@ func (ia *IraAuth) GetAuthRedirectURL() string {
 	return url
 }
 
+func (ia *IraAuth) GetAuthRedirectURLWithStateID() (string, string) {
+	state := rand.String(16)
+	url := ia.oauth2Client.AuthCodeURL(state)
+	ia.stateCache.Set(state, "", 30*time.Second)
+	return url, state
+}
+
 type IraAuthCookies struct {
 	TokenCookie *http.Cookie
 	IDCookie    *http.Cookie
